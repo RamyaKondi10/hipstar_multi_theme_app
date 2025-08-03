@@ -1,0 +1,33 @@
+.page-content {
+  overflow:hidden;
+  padding-top: 70px;
+  min-height: 100vh;
+  padding-left: 20px;
+  padding-right: 20px;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+  transition: background-color 0.5s ease, color 0.5s ease;
+  outline-offset: -2rem;
+}
+
+.page-content h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: var(--margin);
+}
+
+.page-content p {
+  font-size: 16px;
+  text-align: justify;
+  line-height: 1.5;
+  margin-bottom: var(--margin);
+}
+
+    @media (max-width: 540px) {
+  .page-content h1 {
+    font-size: 1.5rem;
+    margin-top: 25px;
+  }
+}

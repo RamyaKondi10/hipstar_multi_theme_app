@@ -1,0 +1,30 @@
+.nav {
+  padding-top: 60px;
+  background-color: var(--background);
+  padding-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 60px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  z-index: 999;
+  user-select: none;
+}
+
+.theme1 a {
+  color: var(--button-bg);
+}
+
+.theme2 a {
+  color: var(--button-bg);
+}
+
+.theme3 a {
+  color: var(--button-bg);
+}
+
+.nav a:hover,
+.nav a:focus {
+  text-decoration: underline;
+  outline: none;
+}

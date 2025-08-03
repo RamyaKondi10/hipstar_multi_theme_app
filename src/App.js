@@ -1,25 +1,50 @@
-import logo from './logo.svg';
-import './App.css';
 
-function App() {
+
+import React, { useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import { ThemeProvider, useTheme } from "./contexts/ThemeContext";
+import Header from "./components/Header";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import "./styles/app.css";
+
+// function Nav() {
+//   const { themeName } = useTheme();
+
+//   return (
+//     <nav className={`nav nav-${themeName}`}>
+//       <Link to="/">Home</Link>
+//       <Link to="/about">About</Link>
+//       <Link to="/contact">Contact</Link>
+//     </nav>
+//   );
+// }
+
+function AppContent() {
+  const { themeName } = useTheme();
+
+  useEffect(() => {
+    document.body.className = `theme-${themeName}`;
+  }, [themeName]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Header />
+      {/* <Nav /> */}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+    </Router>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
+  );
+}

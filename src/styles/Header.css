@@ -1,0 +1,182 @@
+
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 60px;
+  background-color: var(--background);
+  color: var(--text);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  font-weight: 700;
+  font-size: 1.5rem;
+  font-family: var(--font-body);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  user-select: none;
+  opacity:1;
+}
+
+.logo {
+  user-select: none;
+}
+
+.header-nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.header-nav a {
+  color: var(--text);
+  font-weight: 500;
+  font-size: 16px !important;
+  text-decoration: none;
+  transition: color 0.2s;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.header-nav a:hover,
+.header-nav a:focus {
+  background: var(--button-bg);
+  color: var(--button-text);
+}
+
+/* Header Right - Theme Selector on desktop */
+.header-right.desktop-theme {
+  display: block;
+}
+
+/* Menu Toggle Button */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  z-index: 1100;
+  padding: 0;
+}
+
+/* Hamburger bars */
+.menu-bar {
+  width: 28px;
+  height: 3px;
+  background: var(--text);
+  border-radius: 2px;
+  display: block;
+}
+
+/* Close icon */
+.menu-close {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--text);
+  display: block;
+}
+
+/* Mobile theme selector inside nav */
+.mobile-theme {
+  display: none;
+}
+.mobile-theme select {
+  min-width: 150px;
+  max-width: 100%;
+  font-size: 1rem;
+  padding: 6px 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+}
+
+
+
+
+/* Responsive Styles at 991px and below */
+@media (max-width: 991px) {
+ .sidebar-layout {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 991px) {
+  .header {
+    height: 60px;
+    font-size: 1.1rem;
+    padding: 0 12px;
+  }
+
+  /* Hide desktop theme selector */
+  .header-right.desktop-theme {
+    display: none;
+  }
+
+  /* Show mobile theme selector inside nav */
+  .mobile-theme {
+    display: block;
+    margin: 16px 24px 0 24px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    margin-left: 10px;
+    order: 2; 
+  }
+
+  /* Navigation drawer styles */
+  .header-nav {
+    position: fixed;
+    top: 60px;
+    bottom:0px;
+    right: 0;
+    background: var(--background);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 350px;
+    transform: translateX(100%);
+    transition: transform 0.25s ease-in-out, opacity 0.25s ease-in-out;
+    z-index: 1050;
+    padding: 24px 0 0 0;
+    pointer-events: none;
+    opacity: 0;
+    border-left: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  /* Opened nav drawer */
+  .header-nav.open {
+    transform: translateX(0);
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  /* Nav link adjustments inside mobile menu */
+  .header-nav a {
+    padding: 15px 24px;
+    border-radius: 0;
+    font-size: 18px !important;
+  }
+   .mobile-theme select {
+    width: 150px;     /* fixed consistent width */
+    min-width: 150px;
+    max-width: 100%;
+    font-size: 1rem;
+    padding: 6px 10px;
+    box-sizing: border-box;
+  }
+  .mobile-theme select option {
+    font-size: 12px;
+  }
+ 
+}
+@media (max-width: 540px) {
+ .header-nav {
+  width:100%;
+ }
+}
